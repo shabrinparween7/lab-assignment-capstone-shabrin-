@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learnify - Online Learning</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f8f9ff;
+            color: #222;
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        header {
+            background: white;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px #ddd;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .logo {
+            color: #6246ea;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #333;
+            margin-left: 20px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #6246ea;
+        }
+
+        /* Hero section */
+        .hero {
+            min-height: 480px;
+            padding: 80px 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 30px;
+            background: linear-gradient(120deg, #e8e4ff, #e0f5ff);
+        }
+
+        .hero-content {
+            max-width: 550px;
+        }
+
+        .hero h1 {
+            font-size: 45px;
+            color: #25204a;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            margin: 20px 0;
+            color: #555;
+            font-size: 17px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #6246ea;
+            color: white;
+            padding: 13px 25px;
+            border-radius: 8px;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .btn:hover {
+            background: #4229bd;
+        }
+
+        .hero img {
+            width: 43%;
+            max-width: 480px;
+            border-radius: 20px;
+        }
+
+        /* Common section */
+        section {
+            padding: 65px 7%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 32px;
+            color: #25204a;
+            margin-bottom: 12px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #777;
+            margin-bottom: 35px;
+        }
+
+        /* Course cards */
+        .course-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .course-card {
+            background: white;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px #ddd;
+            transition: 0.3s;
+        }
+
+        .course-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .course-card img {
+            width: 100%;
+            height: 190px;
+            object-fit: cover;
+        }
+
+        .course-info {
+            padding: 20px;
+        }
+
+        .course-info h3 {
+            margin-bottom: 10px;
+            color: #29235a;
+        }
+
+        .price {
+            color: #6246ea;
+            font-weight: bold;
+            margin-top: 12px;
+        }
+
+        /* About section */
+        .about {
+            background: #eeecff;
+            text-align: center;
+        }
+
+        .about p {
+            max-width: 750px;
+            margin: 15px auto;
+            color: #555;
+        }
+
+        /* Testimonials */
+        .testimonial-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .testimonial {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #ddd;
+        }
+
+        .testimonial h3 {
+            color: #6246ea;
+            margin-top: 15px;
+        }
+
+        /* Pricing */
+        .pricing-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .plan {
+            background: white;
+            padding: 30px 20px;
+            text-align: center;
+            border-radius: 14px;
+            box-shadow: 0 4px 15px #ddd;
+        }
+
+        .plan h3 {
+            color: #6246ea;
+            font-size: 23px;
+        }
+
+        .plan h2 {
+            margin: 15px 0;
+        }
+
+        .plan p {
+            margin: 12px 0;
+        }
+
+        .popular {
+            border: 2px solid #6246ea;
+        }
+
+        /* Contact form */
+        .contact {
+            background: #eeecff;
+        }
+
+        form {
+            max-width: 550px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 13px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+            font-size: 15px;
+        }
+
+        textarea {
+            height: 120px;
+            resize: vertical;
+        }
+
+        form button {
+            width: 100%;
+        }
+
+        /* Footer */
+        footer {
+            background: #25204a;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav {
+                display: flex;
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 12px;
+            }
+
+            nav a {
+                margin: 0;
+                font-size: 14px;
+            }
+
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                padding: 55px 6%;
+            }
+
+            .hero h1 {
+                font-size: 34px;
+            }
+
+            .hero img {
+                width: 100%;
+            }
+
+            .course-container,
+            .testimonial-container,
+            .pricing-container {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 45px 6%;
+            }
+        }
+
+        @media (min-width: 769px) and (max-width: 1024px) {
+            .course-container,
+            .testimonial-container,
+            .pricing-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .hero h1 {
+                font-size: 36px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="logo">Learnify.</div>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#courses">Courses</a>
+            <a href="#about">About</a>
+            <a href="#pricing">Pricing</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <!-- Home Section -->
+    <main>
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+            <h1>Learn New Skills, Build Your Future!</h1>
+
+            <p>
+                Welcome to Learnify. Learn programming,
+                web development and technology from
+                experienced instructors.
+            </p>
+
+            <a href="#courses" class="btn">Explore Courses</a>
+        </div>
+
+        <img
+          src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=900"
+          alt="Students learning together">
+    </section>
+
+    <!-- Courses -->
+    <section id="courses">
+
+        <h2 class="section-title">Our Popular Courses</h2>
+
+        <p class="section-subtitle">
+            Choose your favourite course and start learning.
+        </p>
+
+        <div class="course-container">
+
+            <article class="course-card">
+                <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=700"
+                     alt="Web development course">
+
+                <div class="course-info">
+                    <h3>Web Development</h3>
+                    <p>Learn HTML, CSS and build beautiful websites.</p>
+                    <p class="price">₹999</p>
+                </div>
+            </article>
+
+            <article class="course-card">
+                <img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?w=700"
+                     alt="Python programming">
+
+                <div class="course-info">
+                    <h3>Python Programming</h3>
+                    <p>Learn Python from beginner to advanced level.</p>
+                    <p class="price">₹799</p>
+                </div>
+            </article>
+
+            <article class="course-card">
+                <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=700"
+                     alt="Cyber security">
+
+                <div class="course-info">
+                    <h3>Cyber Security</h3>
+                    <p>Understand security, networks and online safety.</p>
+                    <p class="price">₹1199</p>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- About -->
+    <section class="about" id="about">
+
+        <h2 class="section-title">About Learnify</h2>
+
+        <p>
+            Learnify is an online learning platform designed
+            to help students develop new skills. We provide
+            quality courses, simple learning materials and
+            affordable education for everyone.
+        </p>
+
+        <a href="#contact" class="btn">Join Us</a>
+
+    </section>
+
+    <!-- Testimonials -->
+    <section id="testimonials">
+
+        <h2 class="section-title">What Students Say</h2>
+
+        <p class="section-subtitle">
+            Our students share their learning experiences.
+        </p>
+
+        <div class="testimonial-container">
+
+            <article class="testimonial">
+                <p>
+                    "The web development course helped me
+                    create my first website. Amazing experience!"
+                </p>
+                <h3>- Priya Sharma</h3>
+            </article>
+
+            <article class="testimonial">
+                <p>
+                    "The Python lessons are very simple
+                    and easy to understand."
+                </p>
+                <h3>- Rahul Kumar</h3>
+            </article>
+
+            <article class="testimonial">
+                <p>
+                    "I learned many new skills through
+                    Learnify. Highly recommended!"
+                </p>
+                <h3>- Anjali Singh</h3>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- Pricing -->
+    <section id="pricing">
+
+        <h2 class="section-title">Our Pricing Plans</h2>
+
+        <p class="section-subtitle">
+            Select a plan that suits your learning needs.
+        </p>
+
+        <div class="pricing-container">
+
+            <article class="plan">
+                <h3>Basic</h3>
+                <h2>₹499</h2>
+                <p>3 Courses</p>
+                <p>Basic Support</p>
+                <p>30 Days Access</p>
+                <a href="#contact" class="btn">Choose Plan</a>
+            </article>
+
+            <article class="plan popular">
+                <h3>Standard</h3>
+                <h2>₹999</h2>
+                <p>6 Courses</p>
+                <p>Priority Support</p>
+                <p>90 Days Access</p>
+                <a href="#contact" class="btn">Choose Plan</a>
+            </article>
+
+            <article class="plan">
+                <h3>Premium</h3>
+                <h2>₹1499</h2>
+                <p>All Courses</p>
+                <p>24/7 Support</p>
+                <p>Lifetime Access</p>
+                <a href="#contact" class="btn">Choose Plan</a>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="contact" id="contact">
+
+        <h2 class="section-title">Contact Us</h2>
+
+        <p class="section-subtitle">
+            Have questions? Send us a message.
+        </p>
+
+        <form action="#" method="post">
+
+            <label for="name">Your Name</label>
+            <input type="text" id="name"
+                   name="name" placeholder="Enter your name" required>
+
+            <label for="email">Email Address</label>
+            <input type="email" id="email"
+                   name="email" placeholder="Enter your email" required>
+
+            <label for="message">Your Message</label>
+            <textarea id="message" name="message"
+                      placeholder="Write your message..."
+                      required></textarea>
+
+            <button type="submit" class="btn">Send Message</button>
+
+        </form>
+
+    </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 Learnify. All Rights Reserved.</p>
+        <p>Designed with HTML5 and CSS3.</p>
+    </footer>
+
+</body>
+</html>
